@@ -15,8 +15,8 @@ from pathlib import Path
 from typing import Iterable
 
 
-# Separate Devanagari danda/double-danda and standard ASCII/Unicode punctuation
-_PUNCT_RE = re.compile(r"([।॥,.;:!?()\[\]{}\"'“”‘’—–\-/\\]+)")
+# Separate individual Devanagari danda/double-danda and standard ASCII/Unicode punctuation
+_PUNCT_RE = re.compile(r"([।॥,.;:!?()\[\]{}\"'“”‘’—–\-/\\])")
 _WS_RE = re.compile(r"\s+")
 _DEVANAGARI_RE = re.compile(r"[\u0900-\u097F]")
 

@@ -11,6 +11,10 @@ datasets/raw/
 datasets/parallel/*.jsonl
 datasets/native/*.jsonl
 datasets/spoken/*.jsonl
+datasets/pilot/pilot_v1_*/
+datasets/pilot/*.jsonl
+datasets/pilot/*.tsv
+datasets/pilot/*.csv
 *.wav
 *.flac
 *.mp3

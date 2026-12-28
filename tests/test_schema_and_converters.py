@@ -54,6 +54,11 @@ def test_parallel_and_native_filters_and_lora_parser():
         lang="bho_Deva", source="wiki", license_id="CC-BY-SA-4.0", min_tokens=4,
     )
     assert len(filtered) == 1  # English dropped, duplicate removed
+    rec = filtered[0]
+    for key in ("dataset_id", "license", "retrieved_at", "deva_char_ratio", "language_verification_status"):
+        assert key in rec
+    assert rec["language_verification_status"] == "unverified_upstream_lid"
+    assert tokenize_devanagari("“सत्य।”") == ["“", "सत्य", "।", "”"]
 
     bio, ok = spans_json_to_bio(["राम", "पटना", "गइले"], '```json\n[{"text": "राम", "label": "PER"}, {"text": "पटना", "label": "LOC"}]\n```')
     assert ok and bio == ["B-PER", "B-LOC", "O"]
