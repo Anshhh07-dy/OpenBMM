@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0 — 2026-12-28 (Initial Complete Reconstruction Framework)
+- **Module 1 (Forensic Audit):** Primary-source extraction and verification of `arXiv:2009.06451v1` (Tables 1–8, Section 3 linguistic examples, Section 6 hyperparameters, Acknowledgements annotator counts) and companion `arXiv:2004.13945` (POS/chunking Cohen's Kappa & corpus provenance), plus live Dec 28, 2026 artifact/dataset audit across Hugging Face, GitHub, Wikipedia, and HPLT v3.0.
+- **Module 2 (OpenBMM-NER Design):** Hierarchical 8-class core schema with deterministic mapping to CoNLL/HiNER-3 and CLIA Phase-II (22-class & 3 coarse), annotation guidelines, adjudication protocol, INCEpTION tagset, dataset loaders/samplers, format converters, and pilot pack generator.
+- **Module 3 (Evaluation & Models):** Strict `seqeval`/nervaluate span scorer, legacy weighted token F1 + all-`OTHER` dummy diagnostic, constrained BIO Viterbi decoder, entity-only & support-thresholded Macro-F1, paired bootstrap CIs & approximate randomization tests, historical CRF & PyTorch LSTM-CNNs-CRF baselines, unified Hugging Face transformer + optional CRF + LAPT + zero-shot + LoRA LLM pipelines.
+- **Module 4 (Orthographic Robustness & Tokenization):** 7-family Devanagari perturbation rule engine (with clitic fusion & span-offset tracking), native-speaker validation exporter, safe `ORS` & paired `ΔF1` metrics, and subword fertility correlation analyzer.
+- **Module 5 (Cross-Lingual Transfer):** YAML experiment matrix and negative-transfer analyzer (`Hindi → BMM`, `Mai ↔ Bho`, joint vs. individual, zero/few-shot, LAPT, LoRA).
+- **Module 6 (Spoken NER):** RESPIN-S1.0 & VAANI manifest builder, ASR inference runner (Whisper / E-Branchformer hook), Levenshtein entity-span aligner with SLUE/Earnings-21-style error taxonomy, and gold-vs-ASR evaluation suite.
+- **Manuscripts:** Paper 1 (TACL/CL/EMNLP/TALLIP-ready skeleton) and Paper 2 (CSL-ready skeleton) populated strictly with verified primary-source facts and explicit `[PENDING]` slots for human annotation and GPU results (no fabricated empirical numbers).

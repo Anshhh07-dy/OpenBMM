@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+
+\title{Beyond Baselines: Reconstructing and Rethinking Named Entity Recognition for Bhojpuri, Maithili and Magahi}
+\author{\pending{Authors, Affiliations, Contact Emails}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a rigorous scientific reconstruction of Named Entity Recognition (NER) for three closely related yet under-resourced Indo-Aryan languages of Eastern India---Bhojpuri (\texttt{bho}), Maithili (\texttt{mai}), and Magahi (\texttt{mag})---building constructively on Mundotiya et al.\ (\textit{arXiv:2009.06451v1}; \textit{ACM TALLIP} 22(1), 2023).
+First, a primary-source forensic audit of \textit{arXiv:2009.06451v1} shows that reported entity counts reflect tokens rather than spans, headline F1 scores (93.33\%--96.73\%) include 87\%--95\% non-entity \texttt{OTHER} tokens (leaving only +4.77\,pp headroom above a zero-entity Bhojpuri predictor), harmonic-mean diagnostics rule out micro-F1 across all six reported models, and unweighted 22-class Macro-F1 drops to 43.94\%/21.30\% (Bhojpuri), 57.06\%/51.24\% (Maithili), and 66.51\%/63.39\% (Magahi) for CRF / LSTM-CNNs-CRF.
+Second, we design \textsc{OpenBMM-NER}, a clean-room, permissively licensed benchmark combining a 4-way parallel \textsc{FLORES+} diagnostic set (Hindi, Bhojpuri, Maithili, Magahi) with native web splits sampled from \textsc{HPLT v3.0} (\texttt{CC0}), \textsc{FineWeb-2}, and Wikipedia, complementing recent Maithili resources (\textsc{SampurNER}, \textsc{NepLRL-NER}) while addressing the open gold-benchmark void in Bhojpuri and Magahi.
+Third, we establish reproducible protocols for modern multilingual encoders, LoRA-adapted LLMs, constrained BIO decoding, cross-lingual transfer, subword-fertility diagnostics, and native-speaker-validated Devanagari orthographic robustness.
+\pending{Insert final multi-seed empirical findings once human gold annotations and GPU runs complete.}
+\end{abstract}
+
+\section{Introduction}
+Central research question: \emph{How reliable are modern multilingual NER systems when applied to closely related but under-resourced Indic languages with substantial orthographic, morphological, and domain variation?}
+
+\paragraph{Differentiation from prior 2023--2026 work.}
+Following Mundotiya et al.~\cite{mundotiya2020preprint,mundotiya2023tallip}, Maithili gained silver fine-grained coverage in \textsc{SampurNER}~\cite{kaushik2026sampurner} and gold Nepal-region coverage in \textsc{NepLRL-NER}, while Mundotiya~\cite{mundotiya2026chhattisgarh} applied multilingual encoders, LoRA, and pivot adaptive pretraining to Central Indian languages. Rather than claiming novelty merely for adopting transformers, our contributions target (i) primary-source reproducibility forensics, (ii) the first open gold parallel+native benchmark filling the Bhojpuri/Magahi void and adding Indian Bihari Maithili, (iii) controlled Devanagari orthographic and clitic robustness coupled with subword-fertility analysis, and (iv) systematic cross-lingual transfer and negative-transfer testing.
+
+\section{Module 1: Forensic Audit of Mundotiya et al.\ (2020/2023)}
+We distinguish facts verified directly from the open 34-page preprint (\textit{arXiv:2009.06451v1}) and companion corpus paper (\textit{arXiv:2004.13945}) from the paywalled 20-page \textit{ACM TALLIP} 2023 PDF (DOI: \texttt{10.1145/3533428}), whose indexed abstract retains identical monolingual headline scores while adding a cross-lingual LSTM-CNNs-CRF claim.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Lang & Model & Incl.-O F1 & Dummy wF1 & Non-O F1 & HM(P,R) & Macro-F1 (22) & Zero-F1 \\
+\midrule
+Bhojpuri & CRF           & 96.73 & 91.96 & 70.56 & 73.06 & 43.94 & 1/22 \\
+Bhojpuri & LSTM-CNN-CRF  & 96.25 & 91.96 & 61.41 & 65.00 & 21.30 & 7/22 \\
+Maithili & CRF           & 93.33 & 81.55 & 73.19 & 74.53 & 57.06 & 1/22 \\
+Maithili & LSTM-CNN-CRF  & 93.33 & 81.55 & 71.38 & 72.98 & 51.24 & 2/22 \\
+Magahi   & CRF           & 95.04 & 81.34 & 84.18 & 84.85 & 66.51 & 3/22 \\
+Magahi   & LSTM-CNN-CRF  & 95.44 & 81.34 & 86.39 & 87.05 & 63.39 & 4/22 \\
+\bottomrule
+\end{tabular}
+\caption{Verified primary-source re-computation of \textit{arXiv:2009.06451v1} Tables~6--8 via \texttt{experiments/forensic\_reverify.py}.}
+\label{tab:forensic}
+\end{table}
+
+Additional verified anomalies: (a) \S6 prose states an 80/20 split for all languages, whereas Table~4 splits Bhojpuri 70.00\%/30.00\%; (b) Table~4 contains a 1-sentence Magahi discrepancy (5,321 vs.\ 5,320); (c) Table~4 \texttt{Types} sums exactly to Table~1 \texttt{\#Types} across all three languages; (d) enforcing $\ge 1$ test token per tag leaves 0 training tokens for Magahi \texttt{Special\_Day} (count=1); (e) \S7 documents illegal BIO transitions (\texttt{B-Count$\to$I-Person}, \texttt{B-Location$\to$I-Person}); (f) Acknowledgements (p.~25) list 2 Bhojpuri, 1 Maithili, and 3 Magahi annotators with no NER IAA score reported.
+
+\section{Module 2: \textsc{OpenBMM-NER} Corpus \& Annotation Protocol}
+Tier~1 annotates 1,000--2,009 aligned \textsc{FLORES+} sentences (\texttt{CC BY-SA 4.0}) blindly with zero model pre-seeding (100\% dual annotation). Tier~2 samples 4,000--6,000 native sentences across \textsc{HPLT v3.0} (\texttt{bho\_Deva}: 26.88M tokens, \texttt{mai\_Deva}: 44.30M, \texttt{mag\_Deva}: 1.82M; \texttt{CC0}), \textsc{FineWeb-2} (\texttt{ODC-BY}), and Wikipedia (\texttt{CC BY-SA 4.0}; \texttt{bhwiki}: 9,471, \texttt{maiwiki}: 14,408, \texttt{magwiki}: 3,826 articles as of Dec~28, 2026), with $\ge 25\%$ dual annotation. Project Varanasi (\texttt{CC BY-NC-SA 4.0}) and \textsc{WikiANN} (unknown license) are excluded.
+We adopt an 8-class core BIO schema (\texttt{PER, LOC, ORG, FAC, DAT, NUM, CUL, BIO}) with deterministic projections to CoNLL/HiNER-3, NepLRL-5, and CLIA-3, plus optional subtype metadata for CLIA-22 compatibility.
+\pending{Insert final sentence/span counts, all-token and entity-only Cohen's Kappa, and strict pairwise span F1.}
+
+\section{Module 3: Experimental Setup \& Baselines}
+Models: historical 5-feature CRF, Ma \& Hovy LSTM-CNNs-CRF (scratch vs.\ pretrained embeddings), mBERT, XLM-R, MuRIL, IndicBERTv2, Glot500-m, and LLM+LoRA. All primary experiments run 5 random seeds with leak-free train/dev/test splits, constrained vs.\ unconstrained BIO Viterbi decoding, strict entity-span micro-F1, entity-only macro-F1 (all classes and $N \ge 20$), paired bootstrap 95\% CIs, and Yeh (2000) approximate randomization tests.
+\pending{Insert main results table.}
+
+\section{Module 4: Orthographic Robustness \& Tokenizer Fertility}
+Seven controlled Devanagari perturbation families (standard, vowel-length, nasalization, consonant substitution, enclitic/postposition fusion, dialectal variants, mixed non-standard), each validated by native speakers prior to evaluation.
+We report paired absolute $\Delta F1 = F1_{\text{orig}} - F1_{\text{var}}$ with bootstrap CIs as primary metric, and compute the retention ratio $\mathrm{ORS} = 1 - (F1_{\text{orig}} - F1_{\text{var}})/F1_{\text{orig}}$ \emph{only} when $F1_{\text{orig}} \ge 0.10$ (flagging $\mathrm{ORS} > 1.0$). We correlate entity-level subword fertility with exact-boundary misses via Spearman $\rho$.
+\pending{Insert perturbation validation rates, $\Delta F1$/ORS table, and fertility correlation plots.}
+
+\section{Module 5: Cross-Lingual Transfer \& Negative Transfer}
+Matrix covering $\text{Hindi}\to\text{Bho/Mai/Mag}$, $\text{Mai}\leftrightarrow\text{Bho}$, joint BMM vs.\ monolingual, zero-shot, few-shot ($k\in\{50,100,250,500\}$), full fine-tuning, HPLT v3.0 LAPT, and LoRA.
+\pending{Insert transfer matrix and negative-transfer ($\Delta_{\text{transfer}} < 0$) analysis.}
+
+\section{Conclusion, Limitations, and Ethics}
+\pending{Finalize conclusions after real experimental evidence is collected.}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,13 @@
+# Optional GPU dependencies for neural baselines, LAPT, LoRA LLMs, and ASR inference.
+torch>=2.2
+transformers>=4.44
+datasets>=2.20
+accelerate>=0.33
+peft>=0.12
+bitsandbytes>=0.43
+scikit-learn>=1.3
+seqeval>=1.2
+openai-whisper>=20231117
+soundfile>=0.12
+librosa>=0.10
+# Note: For RESPIN E-Branchformer baselines, see https://github.com/labspire/respin_baselines

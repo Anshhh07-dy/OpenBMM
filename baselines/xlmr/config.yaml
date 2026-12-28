@@ -1,0 +1,10 @@
+model_id: xlm-roberta-base
+large_variant: xlm-roberta-large
+purpose: Strong multilingual baseline
+lr: 2.0e-5
+batch_size: 16
+epochs: 10
+max_length: 256
+weight_decay: 0.01
+seeds: [42, 43, 44, 45, 46]
+constrained_bio: true

@@ -1,0 +1,195 @@
+{
+  "metadata": {
+    "preprint_id": "arXiv:2009.06451v1",
+    "preprint_date": "2020-09-14",
+    "preprint_pages": 34,
+    "journal_doi": "10.1145/3533428",
+    "journal_venue": "ACM TALLIP Vol. 22, Issue 1 (Jan 2023), 20 pages",
+    "companion_corpus_paper": "arXiv:2004.13945 (ACM TALLIP 20(6), 2021)",
+    "companion_pos_chunk_cohen_kappa": {
+      "note": "Reported for POS/chunking annotations in arXiv:2004.13945 (not NER); verify exact language order directly in full text table.",
+      "reported_values": [0.92, 0.64, 0.74]
+    },
+    "ner_annotators_from_acknowledgements_p25": {
+      "Bhojpuri": 2,
+      "Maithili": 1,
+      "Magahi": 3
+    },
+    "ner_iaa_reported_in_preprint": false,
+    "journal_paywalled_note": "Full 20-page ACM TALLIP PDF was not accessible via open HTTP; indexed metadata/abstract confirms identical monolingual headline F1 scores and adds cross-lingual LSTM-CNNs-CRF training sentence stating it outperformed CRF for Bhojpuri and Maithili."
+  },
+  "table1_corpus": {
+    "Bhojpuri": {"sentences": 16492, "tokens": 228373, "types": 32091, "entities": 12351, "others": 216022},
+    "Maithili": {"sentences": 9815, "tokens": 157468, "types": 23338, "entities": 19809, "others": 137659},
+    "Magahi": {"sentences": 5320, "tokens": 56190, "types": 10175, "entities": 7152, "others": 49038}
+  },
+  "table2_coarse": {
+    "Bhojpuri": {"ENAMEX": 10504, "NUMEX": 1152, "TIMEX": 695},
+    "Maithili": {"ENAMEX": 15861, "NUMEX": 2214, "TIMEX": 1734},
+    "Magahi": {"ENAMEX": 5790, "NUMEX": 725, "TIMEX": 637}
+  },
+  "table3_fine": {
+    "Artifact":     {"group": "ENAMEX", "Bhojpuri": 635,  "Maithili": 752,  "Magahi": 638},
+    "Disease":      {"group": "ENAMEX", "Bhojpuri": 34,   "Maithili": 9,    "Magahi": 18},
+    "Entertainment":{"group": "ENAMEX", "Bhojpuri": 347,  "Maithili": 532,  "Magahi": 31},
+    "Facility":     {"group": "ENAMEX", "Bhojpuri": 121,  "Maithili": 784,  "Magahi": 123},
+    "Location":     {"group": "ENAMEX", "Bhojpuri": 985,  "Maithili": 4330, "Magahi": 763},
+    "Locomotive":   {"group": "ENAMEX", "Bhojpuri": 112,  "Maithili": 157,  "Magahi": 58},
+    "Material":     {"group": "ENAMEX", "Bhojpuri": 278,  "Maithili": 481,  "Magahi": 379},
+    "Organism":     {"group": "ENAMEX", "Bhojpuri": 481,  "Maithili": 222,  "Magahi": 566},
+    "Organization": {"group": "ENAMEX", "Bhojpuri": 109,  "Maithili": 2081, "Magahi": 20},
+    "Person":       {"group": "ENAMEX", "Bhojpuri": 7244, "Maithili": 6462, "Magahi": 3145},
+    "Plant":        {"group": "ENAMEX", "Bhojpuri": 158,  "Maithili": 51,   "Magahi": 49},
+    "Count":        {"group": "NUMEX",  "Bhojpuri": 685,  "Maithili": 1797, "Magahi": 558},
+    "Distance":     {"group": "NUMEX",  "Bhojpuri": 14,   "Maithili": 24,   "Magahi": 2},
+    "Money":        {"group": "NUMEX",  "Bhojpuri": 166,  "Maithili": 131,  "Magahi": 112},
+    "Quantity":     {"group": "NUMEX",  "Bhojpuri": 287,  "Maithili": 262,  "Magahi": 53},
+    "Date":         {"group": "TIMEX",  "Bhojpuri": 69,   "Maithili": 48,   "Magahi": 5},
+    "Day":          {"group": "TIMEX",  "Bhojpuri": 36,   "Maithili": 99,   "Magahi": 169},
+    "Month":        {"group": "TIMEX",  "Bhojpuri": 66,   "Maithili": 281,  "Magahi": 52},
+    "Period":       {"group": "TIMEX",  "Bhojpuri": 279,  "Maithili": 491,  "Magahi": 28},
+    "Special_Day":  {"group": "TIMEX",  "Bhojpuri": 8,    "Maithili": 210,  "Magahi": 1},
+    "Time":         {"group": "TIMEX",  "Bhojpuri": 175,  "Maithili": 413,  "Magahi": 337},
+    "Year":         {"group": "TIMEX",  "Bhojpuri": 62,   "Maithili": 192,  "Magahi": 45}
+  },
+  "table4_splits": {
+    "Bhojpuri": {
+      "train": {"sentences": 11544, "tokens": 160226, "types": 19642},
+      "test":  {"sentences": 4948,  "tokens": 68147,  "types": 12449},
+      "oov_pct": 25.50
+    },
+    "Maithili": {
+      "train": {"sentences": 7849, "tokens": 125442, "types": 15859},
+      "test":  {"sentences": 1966, "tokens": 32026,  "types": 7479},
+      "oov_pct": 27.94
+    },
+    "Magahi": {
+      "train": {"sentences": 4256, "tokens": 44833, "types": 6868},
+      "test":  {"sentences": 1065, "tokens": 11357, "types": 3307},
+      "oov_pct": 22.34
+    }
+  },
+  "hyperparameters": {
+    "crf": {
+      "library": "sklearn-crfsuite",
+      "algorithm": "lbfgs",
+      "max_iterations": 100,
+      "cv_folds": 3,
+      "random_search_iters": 50,
+      "features": ["current_word", "neighbors_pm2", "affixes_len3_current_word", "isdigit_current_and_neighbors", "BOS_EOS"],
+      "c1_c2": {
+        "Bhojpuri": [0.481, 0.003],
+        "Maithili": [0.440, 0.018],
+        "Magahi":   [0.178, 0.006]
+      }
+    },
+    "lstm_cnns_crf": {
+      "conv_layers": 4,
+      "word_hidden": 200,
+      "batch_size": 20,
+      "epochs": 20,
+      "optimizer": "SGD",
+      "lr": 0.015,
+      "lr_decay": 0.05,
+      "dropout": 0.5,
+      "l2": 1e-8,
+      "per_language_dims": {
+        "Bhojpuri": {"word_emb": 100, "char_emb": 20, "char_hidden": 25},
+        "Maithili": {"word_emb": 200, "char_emb": 20, "char_hidden": 50},
+        "Magahi":   {"word_emb": 100, "char_emb": 30, "char_hidden": 50}
+      }
+    }
+  },
+  "tables_6_7_8_per_tag": {
+    "Bhojpuri": {
+      "tags": {
+        "Artifact":      {"dl": [84.91, 26.16, 40.00], "crf": [96.77, 34.88, 51.28]},
+        "Disease":       {"dl": [0.00, 0.00, 0.00],    "crf": [100.00, 77.78, 87.50]},
+        "Entertainment": {"dl": [77.78, 6.93, 12.73],  "crf": [84.00, 20.79, 33.33]},
+        "Facility":      {"dl": [25.00, 10.26, 14.55], "crf": [36.00, 23.08, 28.12]},
+        "Location":      {"dl": [97.20, 39.10, 55.76], "crf": [95.36, 54.14, 69.06]},
+        "Locomotive":    {"dl": [65.00, 32.50, 43.33], "crf": [73.91, 42.50, 53.97]},
+        "Material":      {"dl": [77.78, 7.37, 13.46],  "crf": [91.67, 23.16, 36.97]},
+        "Organism":      {"dl": [100.00, 7.69, 14.29], "crf": [100.00, 18.46, 31.17]},
+        "Organization":  {"dl": [0.00, 0.00, 0.00],    "crf": [100.00, 18.18, 30.77]},
+        "Person":        {"dl": [98.88, 72.45, 83.62], "crf": [98.97, 79.01, 87.87]},
+        "Plant":         {"dl": [90.91, 25.64, 40.00], "crf": [84.62, 56.41, 67.69]},
+        "Count":         {"dl": [71.43, 23.26, 35.09], "crf": [71.62, 30.81, 43.09]},
+        "Distance":      {"dl": [0.00, 0.00, 0.00],    "crf": [50.00, 20.00, 28.57]},
+        "Money":         {"dl": [100.00, 6.67, 12.50], "crf": [88.46, 38.33, 53.49]},
+        "Quantity":      {"dl": [55.56, 14.08, 22.47], "crf": [48.78, 28.17, 35.71]},
+        "Date":          {"dl": [100.00, 5.88, 11.11], "crf": [100.00, 23.53, 38.10]},
+        "Day":           {"dl": [0.00, 0.00, 0.00],    "crf": [100.00, 16.67, 28.57]},
+        "Month":         {"dl": [0.00, 0.00, 0.00],    "crf": [100.00, 27.78, 43.48]},
+        "Period":        {"dl": [100.00, 14.47, 25.29],"crf": [86.67, 17.11, 28.57]},
+        "Special_Day":   {"dl": [0.00, 0.00, 0.00],    "crf": [0.00, 0.00, 0.00]},
+        "Time":          {"dl": [100.00, 28.57, 44.44],"crf": [100.00, 26.79, 42.25]},
+        "Year":          {"dl": [0.00, 0.00, 0.00],    "crf": [57.14, 40.00, 47.06]}
+      },
+      "reported_non_other_avg": {"dl": [91.14, 50.51, 61.41], "crf": [93.64, 59.90, 70.56]},
+      "reported_other":         {"dl": [97.39, 99.46, 98.41], "crf": [97.94, 99.08, 98.51]},
+      "reported_incl_other_avg":{"dl": [96.15, 96.84, 96.25], "crf": [96.59, 96.99, 96.73]},
+      "worst_crf_transitions": ["B-Count->I-Person", "B-Count->B-Count", "I-Person->B-Artifact", "B-Artifact->B-Artifact"]
+    },
+    "Maithili": {
+      "tags": {
+        "Artifact":      {"dl": [83.33, 28.09, 42.02], "crf": [77.78, 31.46, 44.80]},
+        "Disease":       {"dl": [0.00, 0.00, 0.00],    "crf": [0.00, 0.00, 0.00]},
+        "Entertainment": {"dl": [70.18, 68.97, 69.57], "crf": [87.80, 62.07, 72.73]},
+        "Facility":      {"dl": [81.25, 43.82, 56.93], "crf": [80.77, 47.19, 59.57]},
+        "Location":      {"dl": [93.88, 66.72, 78.01], "crf": [91.96, 68.90, 78.78]},
+        "Locomotive":    {"dl": [100.00, 15.15, 26.32],"crf": [93.75, 45.45, 61.22]},
+        "Material":      {"dl": [88.57, 39.74, 54.87], "crf": [85.71, 38.46, 53.10]},
+        "Organism":      {"dl": [100.00, 5.41, 10.26], "crf": [66.67, 5.41, 10.00]},
+        "Organization":  {"dl": [92.31, 57.93, 71.19], "crf": [93.64, 55.86, 69.98]},
+        "Person":        {"dl": [97.08, 70.89, 81.94], "crf": [97.11, 75.62, 85.03]},
+        "Plant":         {"dl": [100.00, 45.45, 62.50],"crf": [100.00, 36.36, 53.33]},
+        "Count":         {"dl": [83.57, 72.65, 77.73], "crf": [87.69, 69.80, 77.73]},
+        "Distance":      {"dl": [0.00, 0.00, 0.00],    "crf": [50.00, 33.33, 40.00]},
+        "Money":         {"dl": [66.67, 15.38, 25.00], "crf": [62.50, 38.46, 47.62]},
+        "Quantity":      {"dl": [77.78, 11.11, 19.44], "crf": [83.33, 7.94, 14.49]},
+        "Date":          {"dl": [100.00, 20.00, 33.33],"crf": [100.00, 60.00, 75.00]},
+        "Day":           {"dl": [69.23, 45.00, 54.55], "crf": [85.71, 30.00, 44.44]},
+        "Month":         {"dl": [100.00, 88.37, 93.83],"crf": [97.44, 88.37, 92.68]},
+        "Period":        {"dl": [92.16, 63.51, 75.20], "crf": [90.32, 75.68, 82.35]},
+        "Special_Day":   {"dl": [100.00, 62.07, 76.60],"crf": [95.00, 65.52, 77.55]},
+        "Time":          {"dl": [83.33, 24.59, 37.97], "crf": [88.89, 26.23, 40.51]},
+        "Year":          {"dl": [100.00, 66.67, 80.00],"crf": [100.00, 59.26, 74.42]}
+      },
+      "reported_non_other_avg": {"dl": [91.60, 60.65, 71.38], "crf": [91.53, 62.86, 73.19]},
+      "reported_other":         {"dl": [95.27, 98.61, 96.91], "crf": [95.52, 98.33, 96.90]},
+      "reported_incl_other_avg":{"dl": [93.34, 93.85, 93.33], "crf": [93.32, 93.87, 93.33]},
+      "worst_crf_transitions": ["B-Period->B-Count", "B-Location->I-Person", "B-Location->B-Period"]
+    },
+    "Magahi": {
+      "tags": {
+        "Artifact":      {"dl": [100.00, 58.89, 74.13], "crf": [100.00, 54.44, 70.50]},
+        "Disease":       {"dl": [0.00, 0.00, 0.00],     "crf": [0.00, 0.00, 0.00]},
+        "Entertainment": {"dl": [100.00, 40.00, 57.14], "crf": [100.00, 40.00, 57.14]},
+        "Facility":      {"dl": [100.00, 72.22, 83.87], "crf": [100.00, 72.22, 83.87]},
+        "Location":      {"dl": [96.83, 70.11, 81.33],  "crf": [98.33, 67.82, 80.27]},
+        "Locomotive":    {"dl": [80.00, 40.00, 53.33],  "crf": [75.00, 30.00, 42.86]},
+        "Material":      {"dl": [94.29, 91.67, 92.96],  "crf": [96.77, 83.33, 89.55]},
+        "Organism":      {"dl": [97.96, 77.42, 86.49],  "crf": [100.00, 75.81, 86.24]},
+        "Organization":  {"dl": [100.00, 25.00, 40.00], "crf": [100.00, 50.00, 66.67]},
+        "Person":        {"dl": [100.00, 88.29, 93.78], "crf": [97.59, 84.98, 90.85]},
+        "Plant":         {"dl": [100.00, 62.50, 76.92], "crf": [100.00, 62.50, 76.92]},
+        "Count":         {"dl": [95.65, 85.71, 90.41],  "crf": [96.67, 75.32, 84.67]},
+        "Distance":      {"dl": [0.00, 0.00, 0.00],     "crf": [0.00, 0.00, 0.00]},
+        "Money":         {"dl": [100.00, 95.00, 97.44], "crf": [100.00, 95.00, 97.44]},
+        "Quantity":      {"dl": [100.00, 54.55, 70.59], "crf": [100.00, 54.55, 70.59]},
+        "Date":          {"dl": [0.00, 0.00, 0.00],     "crf": [100.00, 66.67, 80.00]},
+        "Day":           {"dl": [94.44, 89.47, 91.89],  "crf": [94.44, 89.47, 91.89]},
+        "Month":         {"dl": [100.00, 72.73, 84.21], "crf": [100.00, 72.73, 84.21]},
+        "Period":        {"dl": [100.00, 33.33, 50.00], "crf": [100.00, 33.33, 50.00]},
+        "Special_Day":   {"dl": [0.00, 0.00, 0.00],     "crf": [0.00, 0.00, 0.00]},
+        "Time":          {"dl": [100.00, 72.97, 84.37], "crf": [100.00, 70.27, 82.54]},
+        "Year":          {"dl": [100.00, 75.00, 85.71], "crf": [100.00, 62.50, 76.92]}
+      },
+      "reported_non_other_avg": {"dl": [97.82, 78.42, 86.39], "crf": [97.67, 75.00, 84.18]},
+      "reported_other":         {"dl": [96.92, 98.28, 97.60], "crf": [96.44, 98.43, 97.42]},
+      "reported_incl_other_avg":{"dl": [95.44, 95.62, 95.44], "crf": [95.11, 95.29, 95.04]},
+      "worst_crf_transitions": []
+    }
+  }
+}

@@ -1,0 +1,9 @@
+model_id: bert-base-multilingual-cased
+purpose: Multilingual baseline
+lr: 3.0e-5
+batch_size: 16
+epochs: 10
+max_length: 256
+weight_decay: 0.01
+seeds: [42, 43, 44, 45, 46]
+constrained_bio: true

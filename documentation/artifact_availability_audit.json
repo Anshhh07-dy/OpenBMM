@@ -1,0 +1,37 @@
+{
+  "verified_on": "2026-12-28",
+  "huggingface_datasets": {
+    "openlanguagedata/flores_plus": {"status": "ok", "gated": "auto", "license": ["cc-by-sa-4.0"], "downloads": 35146, "last_modified": "2026-12-17"},
+    "SughamKharel/NepLRL-NER": {"status": "ok", "gated": false, "license": "cc-by-4.0", "downloads": 56, "last_modified": "2026-11-26", "configs": ["maithili", "newari", "maithili_bio", "newari_bio", "maithili_annotators", "newari_annotators"]},
+    "prachuryyaIITG/SampurNER": {"status": "ok", "gated": false, "license": "mit", "downloads": 562, "last_modified": "2026-08-18"},
+    "cfilt/HiNER-collapsed": {"status": "ok", "gated": false, "license": "cc-by-sa-4.0", "downloads": 439, "last_modified": "2023-03-07"},
+    "ARTPARK-IISc/Vaani": {"status": "ok", "gated": "auto", "license": "cc-by-4.0", "downloads": 37338, "last_modified": "2026-12-16"},
+    "unimelb-nlp/wikiann": {"status": "ok", "gated": false, "license": ["unknown"], "downloads": 36779, "last_modified": "2024-02-22"},
+    "HuggingFaceFW/fineweb-2": {"status": "ok", "gated": false, "license": "odc-by", "downloads": 506056, "last_modified": "2025-10-27"}
+  },
+  "github_artifacts": {
+    "singhakr/Bhojpuri-Magahi-and-Maithili-Linguistic-Resources": {"license": "CC BY-NC-SA 4.0 (per README)", "pushed": "2023-11-24", "contains_ner_data": false, "dirs": ["bhojpuri", "magahi", "maithili"]},
+    "Rajesh-NLP/NER-Chhattisgarh": {"license": "Apache-2.0", "pushed": "2026-02-16", "contains_bmm_ner": false, "data_dirs": ["Baigani", "Chhattisgarhi", "Gondi (Bastar)", "Gondi (D)", "Halbi", "Kudukh", "Sadri", "Surgujiya"], "settings": ["LoRA", "CPAP"]},
+    "AI4Bharat/indicnlp_catalog#55": {"state": "open", "comments": 0, "created": "2020-09-21", "title": "NER data for  Bhojpuri, Maithili and Magahi"},
+    "labspire/respin_baselines": {"license": null, "pushed": "2025-11-27", "default_branch": "main"}
+  },
+  "hplt_v3": {
+    "source": "https://hplt-project.org/datasets/v3.0",
+    "license": "CC0 1.0",
+    "bho_Deva": {"files": 5, "bytes": 48739918, "documents": 32789, "segments": 473383, "tokens": 26876786, "characters": 80529545},
+    "mag_Deva": {"files": 5, "bytes": 2433108,  "documents": 513,   "segments": 75605,  "tokens": 1822923,  "characters": 4745671},
+    "mai_Deva": {"files": 6, "bytes": 70577771, "documents": 28873, "segments": 865082, "tokens": 44300104, "characters": 116823380}
+  },
+  "wikipedia_live": {
+    "bhwiki": {"articles": 9471, "pages": 82793},
+    "maiwiki": {"articles": 14408, "pages": 46378},
+    "magwiki": {"articles": 3826, "pages": 18983}
+  },
+  "respin_s1_0": {
+    "venue": "NeurIPS 2025 Datasets & Benchmarks",
+    "portal": "https://spiredatasets.ee.iisc.ac.in/respincorpus",
+    "languages": ["Bengali", "Bhojpuri", "Chhattisgarhi", "Hindi", "Kannada", "Magahi", "Maithili", "Marathi", "Telugu"],
+    "domains": ["agriculture", "finance"],
+    "type": "read dialectal speech"
+  }
+}

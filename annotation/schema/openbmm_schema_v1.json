@@ -1,0 +1,118 @@
+{
+  "schema_name": "OpenBMM-NER",
+  "version": "1.0.0",
+  "tagging_format": "BIO",
+  "outside_label": "O",
+  "core_classes": [
+    {
+      "id": 1,
+      "label": "PER",
+      "name": "Person",
+      "description": "Named human individuals, fictional/mythological characters, deities used as person names, surnames when standalone referents. Exclude generic kinship nouns or titles unless part of conventional fixed name span.",
+      "clia_coarse": "ENAMEX",
+      "clia_22_primary": "Person",
+      "conll_hiner_3": "PER",
+      "neplrl_5": "PER"
+    },
+    {
+      "id": 2,
+      "label": "LOC",
+      "name": "Location",
+      "description": "Geopolitical entities (countries, states, districts, villages, cities), natural landforms, rivers, mountains, regions (e.g., Purvanchal, Mithila, Magadh). Exclude man-made buildings/roads (see FAC).",
+      "clia_coarse": "ENAMEX",
+      "clia_22_primary": "Location",
+      "conll_hiner_3": "LOC",
+      "neplrl_5": "LOC"
+    },
+    {
+      "id": 3,
+      "label": "ORG",
+      "name": "Organization",
+      "description": "Government bodies, political parties, companies, schools/universities, NGOs, media houses, sports teams, religious/social institutions.",
+      "clia_coarse": "ENAMEX",
+      "clia_22_primary": "Organization",
+      "conll_hiner_3": "ORG",
+      "neplrl_5": "ORG"
+    },
+    {
+      "id": 4,
+      "label": "FAC",
+      "name": "Facility / Artifact",
+      "description": "Named buildings, temples, stations, roads, bridges, airports, monuments, vehicles/locomotives, manufactured artifacts, named products, books/films/creative works (retain optional subtype metadata when annotating).",
+      "clia_coarse": "ENAMEX",
+      "clia_22_primary": "Facility",
+      "clia_22_also_maps": ["Artifact", "Locomotive", "Entertainment", "Material"],
+      "conll_hiner_3": "O",
+      "neplrl_5": "O"
+    },
+    {
+      "id": 5,
+      "label": "DAT",
+      "name": "Date / Time",
+      "description": "Calendar dates, days of week, months, years, times of day, bounded durations/periods, named seasons used temporally.",
+      "clia_coarse": "TIMEX",
+      "clia_22_primary": "Date",
+      "clia_22_also_maps": ["Day", "Month", "Period", "Time", "Year"],
+      "conll_hiner_3": "O",
+      "neplrl_5": "DAT"
+    },
+    {
+      "id": 6,
+      "label": "NUM",
+      "name": "Number / Money / Measure",
+      "description": "Monetary amounts with currency, quantified measurements (weight, volume, area, crop yield), distances, cardinal/ordinal counts when salient numerical entities (especially critical for RESPIN agriculture/finance speech).",
+      "clia_coarse": "NUMEX",
+      "clia_22_primary": "Money",
+      "clia_22_also_maps": ["Count", "Distance", "Quantity"],
+      "conll_hiner_3": "O",
+      "neplrl_5": "O"
+    },
+    {
+      "id": 7,
+      "label": "CUL",
+      "name": "Cultural Entity / Event",
+      "description": "Named festivals, religious observances, special days (e.g., Chhath, Holi, Sama-Chakeva, Makar Sankranti), historical/cultural/sports events, named folk genres/rituals.",
+      "clia_coarse": "TIMEX",
+      "clia_22_primary": "Special_Day",
+      "clia_22_also_maps": ["Entertainment"],
+      "conll_hiner_3": "O",
+      "neplrl_5": "EVT"
+    },
+    {
+      "id": 8,
+      "label": "BIO",
+      "name": "Disease / Biological Entity",
+      "description": "Named human/animal/crop diseases, pests, biological species, named plant/crop varieties, and named organism taxa (crucial for healthcare and RESPIN agriculture speech).",
+      "clia_coarse": "ENAMEX",
+      "clia_22_primary": "Disease",
+      "clia_22_also_maps": ["Organism", "Plant"],
+      "conll_hiner_3": "O",
+      "neplrl_5": "O"
+    }
+  ],
+  "clia_22_to_openbmm_8": {
+    "Person": "PER",
+    "Location": "LOC",
+    "Organization": "ORG",
+    "Facility": "FAC",
+    "Artifact": "FAC",
+    "Locomotive": "FAC",
+    "Material": "FAC",
+    "Entertainment": "CUL",
+    "Date": "DAT",
+    "Day": "DAT",
+    "Month": "DAT",
+    "Period": "DAT",
+    "Time": "DAT",
+    "Year": "DAT",
+    "Count": "NUM",
+    "Distance": "NUM",
+    "Money": "NUM",
+    "Quantity": "NUM",
+    "Special_Day": "CUL",
+    "Disease": "BIO",
+    "Organism": "BIO",
+    "Plant": "BIO"
+  },
+  "mapping_caveat": "Mapping OpenBMM-8 -> CLIA-22 is many-to-one in reverse (e.g., FAC merges Facility/Artifact/Locomotive/Material). To preserve lossless backward compatibility with CLIA-22 when needed, store optional `subtype` metadata per span during annotation. Mapping Entertainment -> CUL vs FAC depends on whether the mention denotes an event/performance vs. a named work/artifact."
+}

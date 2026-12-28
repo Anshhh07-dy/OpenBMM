@@ -1,0 +1,36 @@
+# OpenBMM-NER Module 5 Cross-Lingual Transfer Matrix
+seeds: [42, 43, 44, 45, 46]
+models:
+  - mbert
+  - xlmr
+  - muril
+  - indicbert
+  - glot500
+  - llm_lora
+
+few_shot_sizes: [50, 100, 250, 500]
+
+regimes:
+  - name: zero_shot
+    description: "No target-language labeled data; source-only fine-tuning (HiNER / NepLRL / sister BMM)"
+  - name: few_shot
+    description: "Source fine-tuning + k target-language sentences"
+  - name: full_finetune
+    description: "Full supervised target-language training"
+  - name: lapt_plus_finetune
+    description: "Continual MLM pretraining on HPLT v3.0 CC0 target text before NER fine-tuning"
+  - name: lora_peft
+    description: "Parameter-efficient LoRA adaptation on open-weights causal LLMs"
+
+directions:
+  - {id: hi_to_bho, source: [hin_Deva], target: bho_Deva, source_dataset: cfilt/HiNER-collapsed}
+  - {id: hi_to_mai, source: [hin_Deva], target: mai_Deva, source_dataset: cfilt/HiNER-collapsed}
+  - {id: hi_to_mag, source: [hin_Deva], target: mag_Deva, source_dataset: cfilt/HiNER-collapsed}
+  - {id: mai_to_bho, source: [mai_Deva], target: bho_Deva}
+  - {id: bho_to_mai, source: [bho_Deva], target: mai_Deva}
+  - {id: joint_bmm_to_bho, source: [bho_Deva, mai_Deva, mag_Deva], target: bho_Deva}
+  - {id: joint_bmm_to_mai, source: [bho_Deva, mai_Deva, mag_Deva], target: mai_Deva}
+  - {id: joint_bmm_to_mag, source: [bho_Deva, mai_Deva, mag_Deva], target: mag_Deva}
+  - {id: mono_bho, source: [bho_Deva], target: bho_Deva}
+  - {id: mono_mai, source: [mai_Deva], target: mai_Deva}
+  - {id: mono_mag, source: [mag_Deva], target: mag_Deva}

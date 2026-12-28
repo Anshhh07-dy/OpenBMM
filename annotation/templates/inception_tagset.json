@@ -1,0 +1,16 @@
+{
+  "name": "OpenBMM-NER v1.0 (8-class Core)",
+  "description": "Hierarchical 8-class core NER schema for Bhojpuri, Maithili, Magahi, and Hindi reference.",
+  "language": "mul",
+  "tags": [
+    {"tag_name": "PER", "tag_description": "Person (CLIA: Person)"},
+    {"tag_name": "LOC", "tag_description": "Location / GPE / landform (CLIA: Location)"},
+    {"tag_name": "ORG", "tag_description": "Organization / institution / company (CLIA: Organization)"},
+    {"tag_name": "FAC", "tag_description": "Facility / Artifact / Locomotive / Material (CLIA: Facility, Artifact, Locomotive, Material)"},
+    {"tag_name": "DAT", "tag_description": "Date / Day / Month / Period / Time / Year (CLIA: TIMEX excl. Special_Day)"},
+    {"tag_name": "NUM", "tag_description": "Money / Count / Distance / Quantity (CLIA: NUMEX)"},
+    {"tag_name": "CUL", "tag_description": "Cultural Entity / Festival / Event / Special_Day / Entertainment"},
+    {"tag_name": "BIO", "tag_description": "Disease / Organism / Plant (CLIA: Disease, Organism, Plant)"}
+  ],
+  "create_tag": false
+}

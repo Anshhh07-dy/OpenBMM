@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openbmm"
+version = "0.1.0"
+description = "OpenBMM-NER: Reproducible reconstruction, cross-lingual benchmark, orthographic robustness, and spoken NER toolkit for Bhojpuri, Maithili, and Magahi."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "sklearn-crfsuite>=0.5",
+    "seqeval>=1.2",
+    "PyYAML>=6.0",
+    "pandas>=2.0",
+    "tokenizers>=0.19",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+gpu = [
+    "torch>=2.2",
+    "transformers>=4.44",
+    "datasets>=2.20",
+    "accelerate>=0.33",
+    "peft>=0.12",
+    "bitsandbytes>=0.43",
+    "openai-whisper>=20231117",
+    "soundfile>=0.12",
+    "librosa>=0.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["evaluation*", "robustness*", "speech*", "annotation*", "datasets*", "baselines*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+runs/
+checkpoints/
+datasets/raw/
+datasets/parallel/*.jsonl
+datasets/native/*.jsonl
+datasets/spoken/*.jsonl
+*.wav
+*.flac
+*.mp3
+*.zst

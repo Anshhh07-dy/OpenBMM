@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+
+\title{When Speech Recognition Errors Become Entity Recognition Errors: Spoken NER for Bhojpuri, Maithili and Magahi}
+\author{\pending{Authors, Affiliations, Contact Emails}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce the evaluation protocol and benchmark design for \textsc{BMM-SpokenNER}, connecting dialectal Automatic Speech Recognition (ASR) evaluation directly to downstream Named Entity Recognition (NER) across Bhojpuri, Maithili, and Magahi using \textsc{RESPIN-S1.0} (\texttt{CC BY 4.0}, read agriculture/finance speech) and \textsc{VAANI} (\texttt{CC BY 4.0}, spontaneous district speech). Using optimal Levenshtein alignment with canonical Devanagari orthographic folding, our error decomposition separates WER-penalized spelling variants from destructive substitutions, insertions, deletions, and NER errors on clean ASR transcripts.
+\pending{Insert final Whisper vs.\ E-Branchformer WER, orthographic-normalized WER, gold-vs-ASR entity recall, and downstream $\Delta F1$ once human transcript annotation and GPU ASR decoding complete.}
+\end{abstract}
+
+\section{Introduction}
+Prior spoken-NER benchmarks in English (SLUE~\cite{shon2022slue}, Earnings-21~\cite{delrio2021earnings}) demonstrate that naive Word Error Rate (WER) poorly predicts downstream entity loss. For less-standardized Devanagari languages such as Bhojpuri, Maithili, and Magahi, ASR outputs frequently produce phonetic-equivalent spelling variants that inflate WER while raising an open empirical question: \emph{do those orthographic variants preserve or silently break downstream neural NER?}
+
+\section{Corpora \& Protocol}
+We build pointer manifests over official splits of \textsc{RESPIN-S1.0}~\cite{respin2025neurips} (read dialectal speech in agriculture and finance) and \textsc{VAANI} (spontaneous district speech), both licensed under \texttt{CC BY 4.0}. Target gold annotation: 1,000--1,500 utterances per language under the \textsc{OpenBMM-NER} 8-class schema (\texttt{PER, LOC, ORG, FAC, DAT, NUM, CUL, BIO}).
+
+\section{ASR-to-NER Error Propagation Pipeline}
+ASR outputs from Whisper and IISc's RESPIN E-Branchformer baselines are aligned to gold transcripts via token-level Levenshtein distance (\texttt{speech/transcript\_alignment/align\_entities.py}), decomposing every gold entity into:
+\begin{itemize}
+  \item \texttt{RECOVERED\_EXACT} (clean ASR, exact NER span and type),
+  \item \texttt{ORTH\_VARIANT\_ASR\_SUB} (spelling variant only under Devanagari folding: \texttt{ि/ी}, \texttt{ु/ू}, \texttt{व/ब}, \texttt{श/ष/स}, \texttt{ँ/ं}, nukta),
+  \item \texttt{INTERNAL\_ASR\_SUB}, \texttt{INTERNAL\_ASR\_INS}, \texttt{ASR\_DELETION},
+  \item \texttt{NER\_BOUNDARY\_ERROR}, \texttt{NER\_TYPE\_ERROR}, \texttt{NER\_MISS\_ON\_CLEAN\_ASR}, and \texttt{SPURIOUS\_ASR\_ENTITY}.
+\end{itemize}
+
+\section{Experiments}
+\pending{Table comparing Gold-Transcript F1 vs.\ ASR-Transcript F1, $\Delta F1$, WER, Orth-Normalized WER, orthographic-variant entity recovery rate, and utterance-level Spearman $\rho(\text{WER}, \text{Entity Recall})$.}
+
+\section{Conclusion}
+\pending{Finalize once empirical results are collected.}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
