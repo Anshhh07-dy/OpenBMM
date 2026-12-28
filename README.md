@@ -48,7 +48,7 @@ make pilot-live     # Generate 450-sentence provenance-tracked pilot pack (gitig
 
 | Path | Role |
 | --- | --- |
-| `documentation/` | Module 1 forensic audit, live Dec 2026 artifact audit, author outreach draft, data/model cards, programme venue strategy |
+| `documentation/` | Module 1 forensic audit, live Dec 2026 artifact audit, data/model cards |
 | `annotation/` | 8-class hierarchical schema, validator/projector, annotation guidelines, adjudication protocol, INCEpTION tagset |
 | `datasets/` | `FLORES+` parallel loader, provenance-tracked `HPLT v3.0`/Wikipedia sampler, `RESPIN-S1.0`/`VAANI` manifest builder, converters, separated pilot generator |
 | `evaluation/` | Strict span scorer, nervaluate taxonomy, constrained BIO Viterbi, entity macro-F1, all-token & entity-only Cohen's Kappa, paired bootstrap CIs & approximate randomization |
