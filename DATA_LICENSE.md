@@ -15,6 +15,7 @@ Because OpenBMM-NER aggregates text/audio from multiple third-party open sources
 | **Spoken — VAANI** | `ARTPARK-IISc/Vaani` | CC BY 4.0 | CC BY 4.0 (attribution required) | `auto` (terms acceptance) | Spontaneous district speech |
 | **Reference (NOT bundled) — HiNER** | `cfilt/HiNER-collapsed` | CC BY-SA 4.0 | External download only | No | Used for Hindi source transfer & zero-shot baselines |
 | **Reference (NOT bundled) — SampurNER** | `prachuryyaIITG/SampurNER` | MIT | External download only | No | Silver projected Maithili (`mai`) |
+| **Reference (NOT bundled) — FiNE-MiBBiC** | `prachuryyaIITG/FiNE-MiBBiC` | MIT | External download only | No | Silver projected Bhojpuri (`bho`, 159k sents, `bpy`/`hne`/`lus`; no `mag`); companion model `FiNE-MiBBiC_Bhojpuri_MuRIL` (MIT) |
 | **Reference (NOT bundled) — NepLRL-NER** | `SughamKharel/NepLRL-NER` | CC BY 4.0 | External download only | No | Gold Nepal-region Maithili (`mai`) & Newari (`new`) |
 | **EXCLUDED — Project Varanasi raw/POS** | `singhakr/Bhojpuri-Magahi-and-Maithili-Linguistic-Resources` | **CC BY-NC-SA 4.0** | Do NOT mix into clean-room release | No | Non-commercial restriction; reference only |
 | **EXCLUDED — WikiANN (`bh`)** | `unimelb-nlp/wikiann` | `unknown` | Do NOT redistribute | No | Noisy silver 100/100/100; unclear license |

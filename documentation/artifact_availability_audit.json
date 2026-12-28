@@ -4,6 +4,33 @@
     "openlanguagedata/flores_plus": {"status": "ok", "gated": "auto", "license": ["cc-by-sa-4.0"], "downloads": 35146, "last_modified": "2026-12-17"},
     "SughamKharel/NepLRL-NER": {"status": "ok", "gated": false, "license": "cc-by-4.0", "downloads": 56, "last_modified": "2026-11-26", "configs": ["maithili", "newari", "maithili_bio", "newari_bio", "maithili_annotators", "newari_annotators"]},
     "prachuryyaIITG/SampurNER": {"status": "ok", "gated": false, "license": "mit", "downloads": 562, "last_modified": "2026-08-18"},
+    "prachuryyaIITG/FiNE-MiBBiC": {
+      "status": "ok",
+      "gated": false,
+      "license": "mit",
+      "downloads": 0,
+      "last_modified": "2026-12-28",
+      "venue": "Accepted in ACM TALLIP (per HF README)",
+      "languages": ["bho", "bpy", "hne", "lus"],
+      "type": "MT-projected silver (EaMaTa + FewNERD, 66 fine / 8 coarse tags)",
+      "bhojpuri_readme_splits": {
+        "train_sents": 111276,
+        "dev_sents": 15909,
+        "test_sents": 31831,
+        "total_sents": 159016
+      },
+      "bhojpuri_test_audit": {
+        "actual_sents": 31831,
+        "actual_spans": 76441,
+        "actual_tokens": 773236,
+        "readme_token_diff_matches_blank_lines": 31830,
+        "o_share_pct": 80.22,
+        "all_o_dummy_weighted_f1_pct": 71.42,
+        "illegal_bio_transitions": 0
+      },
+      "pretrained_bhojpuri_model": "prachuryyaIITG/FiNE-MiBBiC_Bhojpuri_MuRIL (base: google/muril-large-cased, MIT, ungated)",
+      "magahi_present": false
+    },
     "cfilt/HiNER-collapsed": {"status": "ok", "gated": false, "license": "cc-by-sa-4.0", "downloads": 439, "last_modified": "2023-03-07"},
     "ARTPARK-IISc/Vaani": {"status": "ok", "gated": "auto", "license": "cc-by-4.0", "downloads": 37338, "last_modified": "2026-12-16"},
     "unimelb-nlp/wikiann": {"status": "ok", "gated": false, "license": ["unknown"], "downloads": 36779, "last_modified": "2024-02-22"},
